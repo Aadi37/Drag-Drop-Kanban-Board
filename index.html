@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag & Drop Kanban Board</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+        (function (d) {
+            var config = {
+                kitId: 'bzp8geg',
+                scriptTimeout: 3000,
+                async: true
+            },
+                h = d.documentElement, t = setTimeout(function () { h.className = h.className.replace(/\bwf-loading\b/g, "") + " wf-inactive"; }, config.scriptTimeout), tk = d.createElement("script"), f = false, s = d.getElementsByTagName("script")[0], a; h.className += " wf-loading"; tk.src = 'https://use.typekit.net/' + config.kitId + '.js'; tk.async = true; tk.onload = tk.onreadystatechange = function () { a = this.readyState; if (f || a && a != "complete" && a != "loaded") return; f = true; clearTimeout(t); try { Typekit.load(config) } catch (e) { } }; s.parentNode.insertBefore(tk, s)
+        })(document);
+    </script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+</head>
+
+<body>
+    <div class="Main">
+        <section class="MainBody m-5">
+            <div class="container mx-auto">
+                <div class="row grid grid-cols-[10%_85%] gap-[5%]">
+                    <div class="sidebar">
+                        <ul>
+                            <li class="font-[600] text-[16px] mb-3">
+                                All
+                            </li>
+                            <li class="font-[600] text-[16px] mb-3">
+                                New
+                            </li>
+                            <li class="font-[600] text-[16px] mb-3">
+                                In progess
+                            </li>
+                            <li class="font-[600] text-[16px] mb-3">
+                                Pending
+                            </li>
+                            <li class="font-[600] text-[16px] mb-3">
+                                Completed
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="projectBoard">
+                        <header class="flex items-center justify-between">
+                            <div class="searchWrapper">
+                                <input type="search" placeholder="search" id="searchIn" />
+                                <button class="searchBtn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scan-search-icon lucide-scan-search"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></button>
+                            </div>
+                            <button class="btn btnTask" id="TaskBtn">Add New Task</button>
+                        </header>
+                        <div class="TaskListBoard grid grid-cols-5 gap-5 clear-both my-15">
+                            <div class="TaskWrap">
+                                <h4 class="mb-5 text-[20px] font-[600]">All Task</h4>
+                                <div class="AllTask">
+                                </div>
+                            </div>
+                            <div class="TaskWrap">
+                                <h4 class="mb-5 text-[20px] font-[600]">New Task</h4>
+                                <div class="NewTask dropzone" data-status="new">
+
+                                </div>
+                            </div>
+                            <div class="TaskWrap">
+                                <h4 class="mb-5 text-[20px] font-[600]">Progess Task</h4>
+                                <div class="progessTask dropzone" data-status="Inprogess">
+
+                                </div>
+                            </div>
+                            <div class="TaskWrap">
+                                <h4 class="mb-5 text-[20px] font-[600]">Pending Task</h4>
+                                <div class="PendingTask dropzone" data-status="Pending">
+
+                                </div>
+                            </div>
+                            <div class="TaskWrap">
+                                <h4 class="mb-5 text-[20px] font-[600]">Completed Task</h4>
+                                <div class="CompletedTask dropzone" data-status="Completed">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div id="TaskModel">
+        <div class="Model">
+            <div class="modelHeader flex items-center justify-between">
+                <h4 class="font-[600] text-[20px]">Add Task</h4>
+                <p id="closeBtn" class="cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" 
+                    width="24" height="24" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" 
+                     stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-message-circle-x-icon lucide-message-circle-x"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>
+                        <path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></p>
+            </div>
+            <div class="modelbody">
+                <div class="TaskForm">
+                    <form id="PopupForm">
+                        <div class="formControl my-5">
+                            <label class="block mb-2">Task Title</label>
+                            <input type="text" id="TaskTitle" placeholder="Enter Task Name" />
+                        </div>
+                        <div class="formControl my-5">
+                            <label class="block mb-2">Task Discrption</label>
+                            <textarea id="TaskDiscrption"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-15 my-5">
+                            <div class="formControl">
+                                <label class="block mb-2">Priority</label>
+                                <select id="priority">
+                                    <option value="low">Low</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                            <div class="formControl">
+                                <label class="block mb-2">Status</label>
+                                <select id="Status">
+                                    <option value="New">New</option>
+                                    <option value="Inprogess">In progess</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-15 my-5">
+                            <div class="formControl">
+                                <label class="block mb-2">Start Date</label>
+                                <input type="date" id="sDate" />
+                            </div>
+                            <div class="formControl">
+                                <label class="block mb-2">End Date</label>
+                                <input type="date" id="eDate" />
+                            </div>
+                        </div>
+                        <div class="formControl my-5">
+                            <label class="block mb-2">Category / Tag</label>
+                            <select id="Category">
+                                <option>Select Category</option>
+                               <option value="Html">HTML</option>
+                               <option value="css">CSS</option>
+                               <option value="js">Java Script</option>
+                               <option value="React">React</option>
+                            </select>
+                        </div>
+
+                        <div class="mt-5">
+                            <input type="submit" value="Add Task" id="AddTaskBtn" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="modelFooter">
+
+            </div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
