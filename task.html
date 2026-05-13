@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Drag & Drop Kanban Board / Task Detail </title>
     <link rel="stylesheet" href="css/style.css" />
@@ -20,10 +21,24 @@
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 
 </head>
+
 <body>
+    <div class="container mx-auto">
+        <div class="row">
+            <div id="taskDetail"></div>
+            <div class="CommentsForm my-10">
+                <h4 class="font-[600] text-[20px] mb-3">Add Comments</h4>
+            <form id="commentForm">
+                <textarea id="commentInput"></textarea>
+                <button type="submit" class="AddComment my-5">Add</button>
+            </form>
+            </div>
+            <div id="commentList"></div>
+        </div>
+    </div>
 
-  <div id="taskDetail"></div>
 
-  <script src="js/taskDetail.js"></script>
+    <script src="js/taskDetail.js"></script>
 </body>
+
 </html>

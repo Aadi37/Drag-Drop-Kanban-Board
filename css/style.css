@@ -46,7 +46,7 @@ input[type='text'],select , input[type='date'] {
 #TaskModel {
     display: none;
 }
-button#TaskBtn , input#AddTaskBtn {
+button#TaskBtn , input#AddTaskBtn , button.AddComment.my-5 {
     background-color: #7e1fd5;
     padding: 7px 21px;
     border-radius: 5px;
@@ -129,7 +129,7 @@ button.Delbtn {
 label.block.mb-2 {
     font-weight: 600;
 }
-.taskCards {
+.taskCards , .commentCard {
 box-shadow: 0 2px 15px -3px rgb(0 0 0 / 7%), 
             0 10px 20px -2px rgb(0 0 0 / 4%);
     background-color: #fff;
@@ -147,4 +147,22 @@ button.delBtn {
     color: #eb0707;
     font-weight: 600;
     margin-left: 15px;
+}
+.toastcard {
+    position: fixed;
+    bottom: 15px;
+    right: 30px;
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 5px;
+    background-color: #fff;
+    opacity: 0;
+    transition: 0.5s ease-in;
+}
+.toastcard.active {
+    opacity: 1;
+}
+form#commentForm textarea {
+    border: 1px solid #000;
+    height: 100px;
 }

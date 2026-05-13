@@ -23,3 +23,36 @@ if (!task) {
     <p><strong>Time:</strong> ${task.time}</p>
   `;
 }
+
+// Add Comments 
+const commentForm = document.getElementById('commentForm')
+commentForm.addEventListener("submit" ,(e)=> {
+  e.preventDefault()
+  const commentInput = document.getElementById('commentInput').value
+  const formComments = JSON.parse(localStorage.getItem('formComments')) || []
+   const commentsField = ({
+      id:Date.now(),
+      comment : commentInput,
+      createdAt: new Date()
+   })
+   formComments.push(commentsField)
+   localStorage.setItem("formComments",JSON.stringify(formComments))
+   showComment(formComments)
+})
+const commentList = document.getElementById('commentList')
+const showComment = (data)=> {
+  commentList.innerHTML = data.map(item => (
+    `<div class='commentCard'>
+         <div>
+            ${item.createdAt}
+         </div>
+        <p>${item.comment}</p>
+    </div>`
+  )).join('')
+}
+
+window.addEventListener("load" , ()=> {
+    const formComments = JSON.parse(localStorage.getItem('formComments')) || []
+
+  showComment(formComments)
+})

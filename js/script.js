@@ -191,14 +191,38 @@ document.addEventListener('click', (e) => {
 });
 
 // Toast Notification Queue
-// const ToastPopup = () => {
-//   const formData = JSON.parse(localStorage.getItem('formData')) || []
-//  formData.forEach(item => {
-//   console.log("createdAt:", item.createdAt , todayDate );
-// });
-//   const datefillter = formData.filter(item => item.createdAt === todayDate )
-//   console.log(datefillter)
-// }
+const ToastPopup = () => {
+  const formData = JSON.parse(localStorage.getItem('formData')) || []
+  const datefillter = formData.filter(item => item.priority == 'High' )
+  ToastData(datefillter)
+}
+const ToastPopupContainer = document.getElementById('ToastPopup')
+const ToastData = (data)=> {
+ToastPopupContainer.innerHTML = data.map(item=> (
+  `<div class='toastcard'>
+      <h4>${item.title}</h4>
+      <p>${item.priority}</p>
+      <small>${item.endDate}</small>
+  </div>`
+)).join('')
+
+let card = document.querySelectorAll('.toastcard')
+let currentIndex = 0;
+ card.forEach(item => item.classList.remove('active'))
+   card[currentIndex].classList.add('active');
+   setInterval(()=>{
+      card[currentIndex].classList.remove('active');
+      currentIndex++
+        if (currentIndex >= card.length) {
+    currentIndex = 0;
+  }
+
+  // next show
+  card[currentIndex].classList.add('active');
+
+   },5000)
+ 
+}
 
 
 // show data on load 
@@ -210,6 +234,6 @@ window.addEventListener("load", () => {
   filterByStatus('Pending', PendingTaskcontainer)
   filterByStatus('Completed', CompletedTaskcontainer)
   filterByStatus('Inprogess', ProgressTaskcontainer)
- 
+  ToastPopup()
   PopupForm.reset();
 })
